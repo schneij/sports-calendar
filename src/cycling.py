@@ -34,9 +34,12 @@ def wikitext(page: str) -> str:
             if r.status_code == 200:
                 d = r.json()
                 return d.get("parse", {}).get("wikitext", "")  # "" when the page doesn't exist yet
+            if r.status_code == 429:
+                time.sleep(min(int(r.headers.get("Retry-After", "10") or 10), 60))
+                continue
         except (requests.RequestException, ValueError):
             pass
-        time.sleep(3 * (attempt + 1))
+        time.sleep(5 * (attempt + 1))
     raise RuntimeError(f"Wikipedia unavailable for {page}")
 
 
@@ -148,8 +151,13 @@ def build(years: list[int], today: date | None = None) -> list[Event]:
                 continue
             name = race["name"]
             star = "🏆 " if name in GRAND_TOURS or name in MONUMENTS else ""
-            race_stages = stages(race["page"], year) if race["end"] > race["start"] else []
-            time.sleep(0.5)  # be polite to Wikipedia
+            race_stages = []
+            if race["end"] > race["start"]:
+                try:
+                    race_stages = stages(race["page"], year)
+                except RuntimeError as exc:  # fall back to a single block for this race
+                    print(f"  cycling: {exc}; using race dates only")
+                time.sleep(1.5)  # be polite to Wikipedia
             url = "https://en.wikipedia.org/wiki/" + race["page"].replace(" ", "_")
             if race_stages:
                 for st in race_stages:
