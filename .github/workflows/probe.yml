@@ -1,0 +1,8 @@
+name: probe
+on: { push: { branches: [probe-cycling] } }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests && python probe/wiki.py
