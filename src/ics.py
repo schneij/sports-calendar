@@ -48,7 +48,7 @@ def _utc(dt: datetime) -> str:
     return dt.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
 
-def render(name: str, description: str, events: list[Event], color: str = "") -> str:
+def render(name: str, description: str, events: list[Event], color: str = "", alarm_minutes: int = 15) -> str:
     now = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     lines = [
         "BEGIN:VCALENDAR",
@@ -94,6 +94,9 @@ def render(name: str, description: str, events: list[Event], color: str = "") ->
             lines.append(f"URL:{e.url}")
         if e.categories:
             lines.append("CATEGORIES:" + ",".join(_escape(c) for c in e.categories))
+        if alarm_minutes and not e.all_day:  # all-day events (cycling, TBC kickoffs) get no alert
+            lines += ["BEGIN:VALARM", f"UID:{uid}-alarm", "ACTION:DISPLAY",
+                      f"DESCRIPTION:{_escape(e.summary)}", f"TRIGGER:-PT{alarm_minutes}M", "END:VALARM"]
         lines.append("END:VEVENT")
     lines.append("END:VCALENDAR")
     return "\r\n".join(_fold(l) for l in lines) + "\r\n"
