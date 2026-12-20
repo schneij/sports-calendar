@@ -5,4 +5,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install requests && python probe/wiki.py
+      - run: pip install requests && python src/build.py && grep -E "^SUMMARY|^DTSTART|^ [^ ]" docs/cycling.ics | head -200 && grep -c VEVENT docs/cycling.ics
