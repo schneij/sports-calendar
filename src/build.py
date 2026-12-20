@@ -5,6 +5,7 @@ import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+import cycling
 import ics
 import sources as s
 
@@ -53,11 +54,18 @@ def build_big_games() -> list[ics.Event]:
     return out
 
 
+def build_cycling() -> list[ics.Event]:
+    y = date.today().year
+    return cycling.build([y, y + 1])
+
+
 FEEDS = [
     ("f1.ics", "F1", "Every Formula 1 session: practice, sprint, qualifying and race", "#E10600", build_f1),
     ("man-utd.ics", "Man Utd", "Manchester United, every competition", "#DA291C", build_man_utd),
     ("big-games.ics", "Big Games", "Premier League Big Six clashes, Champions League knockouts, USMNT and England",
      "#3D195B", build_big_games),
+    ("cycling.ics", "Cycling", "Men's UCI WorldTour: one-day races, plus stage races stage by stage once routes are published",
+     "#FFD200", build_cycling),
 ]
 
 

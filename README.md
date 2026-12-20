@@ -1,12 +1,13 @@
 # Sports Calendar
 
-Self-updating Apple Calendar feeds. A GitHub Action rebuilds them twice a day from ESPN's public schedule data (with Jolpica as an F1 backup). All times are stored in UTC, so Apple Calendar shows them in your local time zone automatically.
+Self-updating Apple Calendar feeds. A GitHub Action rebuilds them twice a day from ESPN's public schedule data (Jolpica as an F1 backup) and Wikipedia (cycling). All times are stored in UTC, so Apple Calendar shows them in your local time zone automatically.
 
 | Calendar | What's in it | Subscribe URL |
 |---|---|---|
-| F1 | Every session: practice, sprint qualifying, sprint, qualifying, race | `https://raw.githubusercontent.com/OWNER/REPO/main/docs/f1.ics` |
-| Man Utd | Every fixture in every competition, plus recent results with scores | `https://raw.githubusercontent.com/OWNER/REPO/main/docs/man-utd.ics` |
-| Big Games | Premier League Big Six head-to-heads, Champions League knockouts, USMNT and England | `https://raw.githubusercontent.com/OWNER/REPO/main/docs/big-games.ics` |
+| F1 | Every session: practice, sprint qualifying, sprint, qualifying, race | `https://raw.githubusercontent.com/schneij/sports-calendar/main/docs/f1.ics` |
+| Man Utd | Every fixture in every competition, plus recent results with scores | `https://raw.githubusercontent.com/schneij/sports-calendar/main/docs/man-utd.ics` |
+| Cycling | Men's UCI WorldTour. One-day races and stage races as all-day events, Grand Tours stage by stage once routes are published. 🏆 = Grand Tour or Monument | `https://raw.githubusercontent.com/schneij/sports-calendar/main/docs/cycling.ics` |
+| Big Games | Premier League Big Six head-to-heads, Champions League knockouts, USMNT and England | `https://raw.githubusercontent.com/schneij/sports-calendar/main/docs/big-games.ics` |
 
 ## Subscribe on iPhone
 
@@ -26,5 +27,6 @@ Subscribing on the Mac and choosing iCloud is the better route. iCloud then refr
 - **Match times shown as all-day "(time TBC)"** are fixtures whose kickoff hasn't been set yet (Premier League TV picks are announced a few weeks ahead). They switch to a timed event automatically once ESPN publishes the time.
 - **Champions League knockouts** appear after each draw (playoff draw in late January, Round of 16 draw in late February).
 - **Big Games** leaves out United matches, which are already in the Man Utd calendar. Edit `BIG_SIX` in `src/build.py` to change which clubs count.
+- **Cycling** start times are rarely published before race week, so stages are all-day events. A stage race shows as one block until its stage list appears on Wikipedia, then switches to stage by stage automatically.
 - Events are marked "free", so they don't show you as busy.
 - To force a refresh, go to Actions → Refresh calendars → Run workflow.
